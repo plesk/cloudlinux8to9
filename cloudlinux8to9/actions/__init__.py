@@ -5,11 +5,7 @@ from .configure import *
 from .convert import *
 from .extensions import *
 from .mariadb import *
-from .network_manager import *
 from .packages import *
 from .perl import *
-from .php import *
 from .plesk import *
 from .postgres import *
-from .services import *
-from .stattools import *
