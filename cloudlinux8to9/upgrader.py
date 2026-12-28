@@ -242,7 +242,7 @@ class CloudLinux8to9Upgrader(DistUpgrader):
                 custom_actions.AdoptRepositories(),
                 custom_actions.SwitchClnChannel(),
                 custom_actions.PostEnableRepos(["crb"]),
-                custom_actions.DisablePesEventsRemovePackages(["libidn"]),
+                common_actions.DisablePesEventsRemovePackages(["libidn"]),
             ],
             "Do convert": [
                 custom_actions.DisableBaseRepoUpdatesRepository(),
