@@ -383,7 +383,7 @@ class CloudLinux8to9Upgrader(DistUpgrader):
         if not self.fix_deprecated_if_scripts:
             checks.append(common_actions.CheckDeprecatedIFScripts())
         if not self.upgrade_postgres_allowed:
-            checks.append(custom_actions.AssertOutdatedPostgresNotInstalled())
+            checks.append(common_actions.AssertOutdatedPostgresNotInstalled(custom_actions.ALMA9_POSTGRES_VERSION))
         else:
             checks.append(custom_actions.AssertPostgresLocaleMatchesSystemOne())
             checks.append(custom_actions.AssertPostgresDatabaseIsUpgradable())
