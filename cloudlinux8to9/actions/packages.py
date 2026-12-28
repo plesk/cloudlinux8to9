@@ -4,7 +4,8 @@ import typing
 import shutil
 from functools import partial
 
-from pleskdistup.common import action, files, leapp_configs, log, motd, packages, plesk, rpm, systemd, util
+from pleskdistup import actions as common_actions
+from pleskdistup.common import action, files, leapp_configs, log, motd, packages, rpm, util
 from .common import get_adapted_repository
 from .common_checks import AssertNoOldRPMSignatures
 from .plesk import WaitsForIdleInstaller
@@ -106,38 +107,8 @@ class RemovePleskSHA1Packages(action.ActiveAction):
         return 20
 
 
-class ReinstallRoundcubePleskComponents(action.ActiveAction):
-    def __init__(self):
-        self.name = "re-installing roundcube plesk components"
-
-    def is_required(self) -> bool:
-        return plesk.is_component_installed("roundcube")
-
-    def _prepare_action(self) -> action.ActionResult:
-        packages.remove_packages(rpm.filter_installed_packages(["plesk-roundcube"]))
-        return action.ActionResult()
-
-    def _post_action(self) -> action.ActionResult:
-        util.logged_check_call(["/usr/sbin/plesk", "installer", "add", "--components", "roundcube"])
-        return action.ActionResult()
-
-    def _revert_action(self) -> action.ActionResult:
-        util.logged_check_call(["/usr/sbin/plesk", "installer", "add", "--components", "roundcube"])
-        systemd.restart_services(["sw-cp-server"])
-        return action.ActionResult()
-
-    def estimate_prepare_time(self):
-        return 10
-
-    def estimate_post_time(self):
-        return 60
-
-    def estimate_revert_time(self):
-        return 3 * 60
-
-
 class ReinstallRoundcubePleskComponentsWhenInstallerIsIdle(
-    WaitsForIdleInstaller, ReinstallRoundcubePleskComponents
+    WaitsForIdleInstaller, common_actions.ReinstallRoundcubePleskComponents
 ):
     """The roundcube reinstall, made to survive a lingering installer lock.
 
