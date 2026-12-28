@@ -320,7 +320,7 @@ class CloudLinux8to9Upgrader(DistUpgrader):
             common_actions.AssertOsVendorPhpUsedByWebsites(FIRST_SUPPORTED_BY_ALMA_8_PHP_VERSION),
             common_actions.AssertGrub2Installed(),
             common_actions.AssertNoMoreThenOneKernelNamedNIC(),
-            custom_actions.AssertRedHatKernelInstalled(),
+            common_actions.AssertRedHatKernelInstalled(),
             common_actions.AssertLastInstalledKernelInUse(),
             # The stock media repo is a local repository leapp tolerates, so it is
             # not a reason to inhibit. CloudLinux ships no such file of its own,
