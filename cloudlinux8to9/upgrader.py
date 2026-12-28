@@ -211,7 +211,7 @@ class CloudLinux8to9Upgrader(DistUpgrader):
                 custom_actions.RemovePleskComponentsWhenInstallerIsIdle(
                     ["webalizer"], options.state_dir, "rm webalizer component",
                 ),
-                custom_actions.FixOsVendorPhpFpmConfiguration(),
+                common_actions.FixOsVendorPhpFpmConfiguration(),
                 common_actions.RebundleRubyApplications(),
                 common_actions.ReinstallPhpmyadminPleskComponents(),
                 custom_actions.ReinstallRoundcubePleskComponentsWhenInstallerIsIdle(),
