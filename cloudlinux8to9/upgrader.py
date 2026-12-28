@@ -321,7 +321,7 @@ class CloudLinux8to9Upgrader(DistUpgrader):
             common_actions.AssertGrub2Installed(),
             common_actions.AssertNoMoreThenOneKernelNamedNIC(),
             custom_actions.AssertRedHatKernelInstalled(),
-            custom_actions.AssertLastInstalledKernelInUse(),
+            common_actions.AssertLastInstalledKernelInUse(),
             # The stock media repo is a local repository leapp tolerates, so it is
             # not a reason to inhibit. CloudLinux ships no such file of its own,
             # but a CloudLinux 8 host draws its base content from AlmaLinux and
