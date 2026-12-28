@@ -216,7 +216,7 @@ class CloudLinux8to9Upgrader(DistUpgrader):
                 common_actions.ReinstallPhpmyadminPleskComponents(),
                 custom_actions.ReinstallRoundcubePleskComponentsWhenInstallerIsIdle(),
                 custom_actions.ReinstallConflictPackages(options.state_dir),
-                custom_actions.ReinstallPerlCpanModules(options.state_dir),
+                common_actions.ReinstallPerlCpanModules("cloudlinux8to9", options.state_dir),
                 common_actions.DisableSuspiciousKernelModules(),
                 common_actions.HandleUpdatedSpamassassinConfig(),
                 common_actions.DisableSelinuxDuringUpgrade(),
@@ -383,7 +383,7 @@ class CloudLinux8to9Upgrader(DistUpgrader):
             checks.append(custom_actions.AssertPostgresLocaleMatchesSystemOne())
             checks.append(custom_actions.AssertPostgresDatabaseIsUpgradable())
         if not self.remove_unknown_perl_modules:
-            checks.append(custom_actions.AssertThereIsNoUnknownPerlCpanModules())
+            checks.append(common_actions.AssertThereIsNoUnknownPerlCpanModules("cloudlinux8to9"))
         if not self.disable_spamassasin_plugins:
             checks.append(common_actions.AssertSpamassassinAdditionalPluginsDisabled())
         if not self.allow_old_script_version and cloudlinux8to9.config.version:
