@@ -233,7 +233,7 @@ class CloudLinux8to9Upgrader(DistUpgrader):
             ],
             "Update databases": [
                 custom_actions.UpdateModernMariadb(),
-                custom_actions.AddMysqlConnector(),
+                common_actions.AddMysqlConnector(),
             ],
             "Repositories handling": [
                 custom_actions.SetRPMCryptoPolicy(self._sha1_only_packages, "LEGACY"),

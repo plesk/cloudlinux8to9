@@ -166,22 +166,3 @@ class AssertGovernorMysqlNotInstalled(action.CheckAction):
 
     def _do_check(self) -> bool:
         return not mariadb.is_mysql_installed() or not _is_governor_mariadb_installed()
-
-
-class AddMysqlConnector(action.ActiveAction):
-    def __init__(self) -> None:
-        self.name = "install mysql connector"
-
-    def _is_required(self) -> bool:
-        return mariadb.is_mysql_installed()
-
-    def _prepare_action(self) -> action.ActionResult:
-        return action.ActionResult()
-
-    def _post_action(self) -> action.ActionResult:
-        subprocess.check_call(["/usr/bin/dnf", "install", "-y", "mariadb-connector-c"])
-        return action.ActionResult()
-
-    def _revert_action(self) -> action.ActionResult:
-        return action.ActionResult()
-
